@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="ad.size" content="width=300,height=250">
+<title>MPI Bird Flu Response - 300x250 (v2, Simple)</title>
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 300px;
+    height: 250px;
+    overflow: hidden;
+  }
+  .banner {
+    position: relative;
+    width: 300px;
+    height: 250px;
+    cursor: pointer;
+  }
+  .frame {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 300px;
+    height: 250px;
+    opacity: 0;
+    transition: opacity 0.6s ease-in-out;
+  }
+  .frame.active {
+    opacity: 1;
+  }
+  .frame img.bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 300px;
+    height: 250px;
+    display: block;
+  }
+  .el {
+    position: absolute;
+    display: block;
+    opacity: 0;
+  }
+  /* text elements: no independent motion - they fade in/out purely via the frame's own opacity transition */
+  .static-el {
+    position: absolute;
+    display: block;
+    opacity: 1;
+  }
+
+  /* --- shared stripe: static, sits above every frame --- */
+  .stripe-wrap {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 300px;
+    height: 12px;
+    z-index: 5;
+  }
+  .stripe-wrap img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 300px;
+    height: 12px;
+  }
+
+  /* --- element placement --- */
+  .birds    { left: 43.33px; top: 93.33px; width: 256.67px; height: 170px; }
+  .headline { left: 7.33px;  top: 22px;    width: 229.33px; height: 97px; transform-origin: left center; }
+  .text2    { left: 10px;    top: 68.33px; width: 198px;    height: 120px; }
+  .text3    { left: 9.67px;  top: 68.33px; width: 217.67px; height: 124.33px; }
+  .text4    { left: 11px;    top: 68.33px; width: 214px;    height: 64px; }
+  .card     { left: 88.65px; top: 50.98px; width: 122.51px; height: 118.98px; }
+  .cta      { left: 89.33px; top: 172px;   width: 120.33px; height: 30px; }
+  .govtnz   { left: 222.67px;top: 212px;   width: 62px;     height: 23px; }
+
+  /* --- keyframes --- */
+  @keyframes riseUp {
+    from { opacity: 0; transform: translateY(280px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeRiseIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes expandIn {
+    from { opacity: 0; transform: scale(0); }
+    to   { opacity: 1; transform: scale(1); }
+  }
+
+  /* --- per-frame entrance timing --- */
+
+  /* frame 1: birds rise from beneath the frame; headline grows from nothing */
+  .frame.active .birds    { animation: riseUp 1.3s cubic-bezier(.22,.9,.32,1) both; }
+  .frame.active .headline { animation: expandIn 0.9s ease-out 0.2s both; }
+
+  /* frames 2-4 text: no element-level animation - plain fade in/out via the frame's own opacity transition */
+
+  /* frame 5 (end card): every asset fades in and rises up into place */
+  .frame.active .card    { animation: fadeRiseIn 0.55s ease-out 0.1s both; }
+  .frame.active .cta     { animation: fadeRiseIn 0.55s ease-out 0.32s both; }
+  .frame.active .govtnz  { animation: fadeRiseIn 0.55s ease-out 0.5s both; }
+
+  .clickthrough {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 10;
+  }
+</style>
+</head>
+<body>
+  <div class="banner" id="banner">
+
+    <div class="frame active" id="frame1">
+      <img class="bg" src="images/bg-frame1.jpg" alt="">
+      <img class="el birds" src="images/birds.webp" alt="">
+      <img class="el headline" src="images/el-frame1_headline.png" alt="Don't let bird flu take flight">
+    </div>
+
+    <div class="frame" id="frame2">
+      <img class="bg" src="images/bg-feather.jpg" alt="">
+      <img class="static-el text2" src="images/el-frame2_text.png" alt="Bird flu has been detected in wildlife in New Zealand">
+    </div>
+
+    <div class="frame" id="frame3">
+      <img class="bg" src="images/bg-feather.jpg" alt="">
+      <img class="static-el text3" src="images/el-frame3_text.png" alt="It isn't widespread yet and hasn't been found in poultry">
+    </div>
+
+    <div class="frame" id="frame4">
+      <img class="bg" src="images/bg-feather.jpg" alt="">
+      <img class="static-el text4" src="images/el-frame4_text.png" alt="However it's likely here to stay">
+    </div>
+
+    <div class="frame" id="frame5">
+      <img class="bg" src="images/bg-feather.jpg" alt="">
+      <img class="el card" src="images/el-frame5_card.png" alt="Bird flu, know what to do">
+      <img class="el cta" src="images/el-frame5_cta.png" alt="Find out more">
+      <img class="el govtnz" src="images/govtnz-lockup.png" alt="GOVT.NZ">
+    </div>
+
+    <div class="stripe-wrap">
+      <img src="images/el-stripe.png" alt="">
+    </div>
+
+    <a class="clickthrough" id="clickthrough" href="#REPLACE_CLICK_URL" target="_blank" rel="noopener"></a>
+  </div>
+
+  <script>
+    // Ad-server clickTag convention. Replace with the real destination URL before trafficking.
+    var clickTag = "#REPLACE_CLICK_URL";
+    document.getElementById("clickthrough").addEventListener("click", function (e) {
+      e.preventDefault();
+      window.open(clickTag, "_blank");
+    });
+
+    var frames = [
+      document.getElementById("frame1"),
+      document.getElementById("frame2"),
+      document.getElementById("frame3"),
+      document.getElementById("frame4"),
+      document.getElementById("frame5")
+    ];
+    var durations = [2600, 2200, 2400, 2000, 2800]; // ms each frame is shown
+    var maxLoops = 2; // full sequence repeats, then holds on the end card
+    var index = 0;
+    var loopCount = 0;
+
+    function showFrame(i) {
+      frames.forEach(function (f, idx) {
+        f.classList.toggle("active", idx === i);
+      });
+    }
+
+    function advance() {
+      var next = index + 1;
+
+      if (next >= frames.length) {
+        loopCount++;
+        if (loopCount >= maxLoops) {
+          // Stay on the end card (last frame) permanently.
+          return;
+        }
+        next = 0;
+      }
+
+      index = next;
+      showFrame(index);
+      setTimeout(advance, durations[index]);
+    }
+
+    setTimeout(advance, durations[0]);
+  </script>
+</body>
+</html>
